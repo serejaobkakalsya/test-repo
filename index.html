@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВкусOFF</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="контейнер">
+        <div class="меню">
+            <div class="лого">
+                <h2>ВкусOFF</h2>
+            </div>
+            <button class="кнопка-меню активная" data-page="список">Список</button>
+            <button class="кнопка-меню" data-page="добавить">Добавить</button>
+            <button class="кнопка-меню" data-page="график">График</button>
+            <button class="кнопка-меню" data-page="зарплата">Зарплата</button>
+            <button class="кнопка-меню" data-page="настройки">Настройки</button>
+        </div>
+
+        <div class="контент">
+            <div id="список-стр" class="страница активная-страница">
+                <h1>Сотрудники</h1>
+                <div class="панель-поиска">
+                    <input type="text" id="поиск" placeholder="Найти">
+                    <select id="фильтр-должность">
+                        <option value="все">Все</option>
+                        <option>Шеф-повар</option>
+                        <option>Повар</option>
+                        <option>Официант</option>
+                        <option>Бармен</option>
+                        <option>Хостес</option>
+                        <option>Уборщик</option>
+                    </select>
+                    <button id="экспорт-всех">Скачать JSON</button>
+                </div>
+                <div class="таблица-блок">
+                    <table>
+                        <thead>
+                            <tr><th data-сорт="фио">ФИО</th><th>Должность</th><th>Ставка</th><th></th></tr>
+                        </thead>
+                        <tbody id="таблица-тело"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="добавить-стр" class="страница">
+                <h1>Добавить</h1>
+                <div class="форма">
+                    <label>ФИО</label>
+                    <input type="text" id="фио-нового">
+                    <label>Должность</label>
+                    <select id="должность-нового">
+                        <option>Шеф-повар</option><option>Повар</option><option>Официант</option>
+                        <option>Бармен</option><option>Хостес</option><option>Уборщик</option>
+                    </select>
+                    <label>Ставка</label>
+                    <input type="number" id="ставка-нового" value="150">
+                    <label>Фото</label>
+                    <input type="text" id="фото-нового">
+                    <button id="кнопка-добавить">Записать</button>
+                </div>
+            </div>
+
+            <div id="график-стр" class="страница">
+                <h1>График</h1>
+                <div class="форма">
+                    <label>Сотрудник</label>
+                    <select id="выбор-сотра-график"></select>
+                    <label>Дни</label>
+                    <div class="дни">
+                        <label><input type="checkbox" value="Пн"> Пн</label>
+                        <label><input type="checkbox" value="Вт"> Вт</label>
+                        <label><input type="checkbox" value="Ср"> Ср</label>
+                        <label><input type="checkbox" value="Чт"> Чт</label>
+                        <label><input type="checkbox" value="Пт"> Пт</label>
+                        <label><input type="checkbox" value="Сб"> Сб</label>
+                        <label><input type="checkbox" value="Вс"> Вс</label>
+                    </div>
+                    <label>Начало</label>
+                    <input type="time" id="начало" value="09:00">
+                    <label>Конец</label>
+                    <input type="time" id="конец" value="18:00">
+                    <button id="сохранить-график">Сохранить</button>
+                </div>
+            </div>
+
+            <div id="зарплата-стр" class="страница">
+                <h1>Зарплата</h1>
+                <div class="форма">
+                    <label>Сотрудник</label>
+                    <select id="выбор-сотра-зп"></select>
+                    <label>Часы</label>
+                    <input type="number" id="часы" value="160">
+                    <button id="рассчитать">Считать</button>
+                    <div id="результат" class="результат-блок"></div>
+                    <button id="скачать-зп" disabled>Экспорт JSON</button>
+                </div>
+            </div>
+
+            <div id="настройки-стр" class="страница">
+                <h1>Настройки</h1>
+                <div class="форма">
+                    <button id="сброс">Сбросить всё</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
